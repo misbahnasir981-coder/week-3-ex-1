@@ -1,69 +1,42 @@
-# Prerequisites
-*.d
+#include <iostream>
+using namespace std;
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+struct Employee {
+    int empNo;
+    float salary;
+};
 
-# Precompiled Headers
-*.gch
-*.pch
+void display(Employee e) {
+    cout << "Employee Number: " << e.empNo << endl;
+    cout << "Salary: " << e.salary << endl;
+}
 
-# Linker files
-*.ilk
+int main() {
+    Employee e[3];
+    bool exists;
 
-# Debugger Files
-*.pdb
+    for (int i = 0; i < 3; i++) {
+        do {
+            exists = false;
+            cout << "Enter employee number: ";
+            cin >> e[i].empNo;
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
+            for (int j = 0; j < i; j++) {
+                if (e[i].empNo == e[j].empNo) {
+                    cout << "Employee ID already exists. Enter Again\n";
+                    exists = true;
+                    break;
+                }
+            }
+        } while (exists);
 
+        cout << "Enter salary: ";
+        cin >> e[i].salary;
+    }
+    cout << "\n --- Employee Data --- \n";
+    for (int i = 0; i < 3; i++) {
+        display(e[i]);
+    }
 
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
-build/
-Build/
-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+    return 0;
+}
